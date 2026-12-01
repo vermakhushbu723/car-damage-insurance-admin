@@ -111,7 +111,7 @@ const LoginPage = () => {
         try {
             const session = await login(id, password);
             message.success(`Welcome, ${session.name}`);
-            navigate(location.state?.from ?? ROUTES.DASHBOARD, { replace: true });
+            navigate(ROUTES.DASHBOARD, { replace: true }); // every sign-in opens the dashboard
         } catch (err) {
             setError(err.message);
             refreshCaptcha();
